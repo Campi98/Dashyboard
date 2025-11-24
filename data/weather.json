@@ -1,0 +1,30 @@
+[
+  {
+    "id": "def-1",
+    "label": "San Francisco",
+    "lat": 37.7749,
+    "lon": -122.4194,
+    "isDefault": false
+  },
+  {
+    "id": "def-2",
+    "label": "New York",
+    "lat": 40.7128,
+    "lon": -74.006,
+    "isDefault": false
+  },
+  {
+    "id": "def-3",
+    "label": "London",
+    "lat": 51.5074,
+    "lon": -0.1278,
+    "isDefault": false
+  },
+  {
+    "id": "c513a2f4-504f-4942-b4e9-a756144f78db",
+    "label": "Tomar",
+    "lat": 39.60199,
+    "lon": -8.40924,
+    "isDefault": true
+  }
+]

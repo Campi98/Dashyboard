@@ -1,0 +1,7 @@
+{
+  "name": "Dashyboard",
+  "description": "A focused, bento-grid style personal productivity dashboard featuring tasks, notes, weather, calendar, and quick links. Powered by React and Tailwind.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
