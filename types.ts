@@ -44,7 +44,7 @@ export interface WeatherData {
   daily: Array<{ date: string; max: number; min: number; code: number }>;
 }
 
-export type WidgetType = 'tasks' | 'notes' | 'weather' | 'calendar' | 'nav' | 'timer' | 'clock';
+export type WidgetType = 'tasks' | 'notes' | 'weather' | 'calendar' | 'nav' | 'timer' | 'clock' | 'meds';
 
 export interface LayoutItem {
   id: string;

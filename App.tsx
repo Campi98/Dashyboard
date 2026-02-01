@@ -11,6 +11,7 @@ import { NotesWidget } from './components/widgets/NotesWidget';
 import { NavWidget } from './components/widgets/NavWidget';
 import { PomodoroWidget } from './components/widgets/PomodoroWidget';
 import { ClockWidget } from './components/widgets/ClockWidget';
+import { MedsWidget, Medication } from './components/widgets/MedsWidget';
 import { Icons } from './components/ui/Icons';
 import { WidgetWrapper } from './components/ui/WidgetWrapper';
 import { Modal } from './components/ui/Modal';
@@ -21,6 +22,7 @@ const App: React.FC = () => {
   const [notes, setNotes] = useState<Note[]>([]);
   const [layout, setLayout] = useState<LayoutItem[]>([]);
   const [weatherLocations, setWeatherLocations] = useState<WeatherLocation[]>([]);
+  const [meds, setMeds] = useState<Medication[]>([]);
   
   const [isLoading, setIsLoading] = useState(true);
   const [isEditMode, setIsEditMode] = useState(false);
@@ -87,6 +89,7 @@ const App: React.FC = () => {
       }));
       setLayout(migratedLayout);
       setWeatherLocations(data.dashy_weather);
+      setMeds(data.dashy_meds || []);
     } catch (e) {
       console.error("Failed to load dashboard data", e);
     } finally {
@@ -106,7 +109,8 @@ const App: React.FC = () => {
           dashy_notes: notes,
           dashy_bookmarks: bookmarks,
           dashy_layout: layout,
-          dashy_weather: weatherLocations
+          dashy_weather: weatherLocations,
+          dashy_meds: meds
       };
 
       await fsService.initializeDirectory(handle, currentData);
@@ -163,10 +167,15 @@ const App: React.FC = () => {
     performSync('dashy_weather', newLocs);
   };
 
+  const updateMeds = (newMeds: Medication[]) => {
+    setMeds(newMeds);
+    performSync('dashy_meds', newMeds);
+  };
+
   const handleAddWidget = (type: WidgetType) => {
     let w = 3;
     let h = 2;
-    if (type === 'tasks' || type === 'notes') {
+    if (type === 'tasks' || type === 'notes' || type === 'meds') {
         h = 4;
     }
 
@@ -236,6 +245,7 @@ const App: React.FC = () => {
       case 'notes': return <NotesWidget notes={notes} setNotes={updateNotes} />;
       case 'timer': return <PomodoroWidget />;
       case 'clock': return <ClockWidget settings={item.data} onSettingsChange={(data) => updateLayoutItem(item.id, { data })} />;
+      case 'meds': return <MedsWidget meds={meds} setMeds={updateMeds} />;
       default: return <div className="text-red-500">Unknown Widget</div>;
     }
   };
@@ -270,6 +280,7 @@ const App: React.FC = () => {
       { type: 'clock', label: 'Clock', icon: Icons.Clock },
       { type: 'nav', label: 'Shortcuts', icon: Icons.Link },
       { type: 'timer', label: 'Timer', icon: Icons.Timer },
+      { type: 'meds', label: 'Medications', icon: Icons.Pill },
   ];
 
   const unaddedWidgets = availableWidgets.filter(w => !layout.some(l => l.type === w.type));
