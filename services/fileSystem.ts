@@ -124,16 +124,18 @@ export const initializeDirectory = async (handle: FileSystemDirectoryHandle, cur
     await writeJson(handle, 'bookmarks.json', source.dashy_bookmarks ?? initialData.dashy_bookmarks);
     await writeJson(handle, 'layout.json', source.dashy_layout ?? initialData.dashy_layout);
     await writeJson(handle, 'weather.json', source.dashy_weather ?? initialData.dashy_weather);
+    await writeJson(handle, 'meds.json', source.dashy_meds ?? initialData.dashy_meds);
   }
 };
 
 export const readAllData = async (handle: FileSystemDirectoryHandle) => {
-  const [tasks, notes, bookmarks, layout, weather] = await Promise.all([
+  const [tasks, notes, bookmarks, layout, weather, meds] = await Promise.all([
     readJson(handle, 'tasks.json'),
     readJson(handle, 'notes.json'),
     readJson(handle, 'bookmarks.json'),
     readJson(handle, 'layout.json'),
     readJson(handle, 'weather.json'),
+    readJson(handle, 'meds.json'),
   ]);
 
   return {
@@ -142,6 +144,7 @@ export const readAllData = async (handle: FileSystemDirectoryHandle) => {
     dashy_bookmarks: bookmarks || initialData.dashy_bookmarks,
     dashy_layout: layout || initialData.dashy_layout,
     dashy_weather: weather || initialData.dashy_weather,
+    dashy_meds: meds || initialData.dashy_meds,
   };
 };
 
@@ -153,6 +156,7 @@ export const saveFile = async (handle: FileSystemDirectoryHandle, key: string, d
     case 'dashy_notes': filename = 'notes.json'; break;
     case 'dashy_layout': filename = 'layout.json'; break;
     case 'dashy_weather': filename = 'weather.json'; break;
+    case 'dashy_meds': filename = 'meds.json'; break;
     default: return;
   }
   await writeJson(handle, filename, data);

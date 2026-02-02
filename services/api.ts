@@ -1,4 +1,5 @@
 import { Task, Note, Bookmark, LayoutItem, WeatherLocation } from '../types';
+import { Medication } from '../components/widgets/MedsWidget';
 import { initialData } from '../data/initial';
 import { fsService } from './fileSystem';
 
@@ -11,6 +12,7 @@ interface DashboardData {
   dashy_notes: Note[];
   dashy_layout: LayoutItem[];
   dashy_weather: WeatherLocation[];
+  dashy_meds: Medication[];
 }
 
 let activeFileSystemHandle: FileSystemDirectoryHandle | null = null;
@@ -30,6 +32,7 @@ const readFromLocalStorage = (): DashboardData | null => {
       const localBookmarks = localStorage.getItem('dashy_backup_bookmarks');
       const localLayout = localStorage.getItem('dashy_backup_layout');
       const localWeather = localStorage.getItem('dashy_backup_weather');
+      const localMeds = localStorage.getItem('dashy_backup_meds');
 
       if (localTasks || localNotes || localLayout) {
         return {
@@ -38,6 +41,7 @@ const readFromLocalStorage = (): DashboardData | null => {
           dashy_bookmarks: localBookmarks ? JSON.parse(localBookmarks) : initialData.dashy_bookmarks,
           dashy_layout: localLayout ? JSON.parse(localLayout) : initialData.dashy_layout,
           dashy_weather: localWeather ? JSON.parse(localWeather) : initialData.dashy_weather,
+          dashy_meds: localMeds ? JSON.parse(localMeds) : initialData.dashy_meds,
         };
       }
     }
@@ -56,6 +60,7 @@ const syncAllToServer = async (data: DashboardData): Promise<boolean> => {
       fetch(`${API_BASE}/sync/dashy_bookmarks`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data.dashy_bookmarks) }),
       fetch(`${API_BASE}/sync/dashy_layout`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data.dashy_layout) }),
       fetch(`${API_BASE}/sync/dashy_weather`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data.dashy_weather) }),
+      fetch(`${API_BASE}/sync/dashy_meds`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data.dashy_meds) }),
     ]);
     return results.every(r => r.ok);
   } catch (e) {
